@@ -1,9 +1,0 @@
-RewriteEngine On
-
-# Clean routes → serve static HTML files
-RewriteRule ^reset-password$ reset-password.html [L]
-RewriteRule ^reset-password-success$ reset-password-success.html [L]
-
-# Redirect .html URLs to clean routes (recommended)
-RewriteRule ^reset-password\.html$ /reset-password [R=301,L]
-RewriteRule ^reset-password-success\.html$ /reset-password-success [R=301,L]

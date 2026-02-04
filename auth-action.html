@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MyAleef • Action</title>
+  <meta http-equiv="referrer" content="no-referrer" />
+  <style>
+    body{font-family:system-ui,Arial;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center;background:#F6F7FB;color:#111827;padding:24px}
+    .card{max-width:520px;width:100%;background:#fff;border:1px solid #E5E7EB;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.06);padding:20px}
+    .muted{color:#6B7280;font-size:14px;line-height:1.4}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="font-weight:700;margin-bottom:6px">MyAleef</div>
+    <div class="muted" id="msg">Preparing…</div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get("mode");
+    const oobCode = params.get("oobCode");
+    const lang = params.get("lang") || "en";
+
+    const msg = document.getElementById("msg");
+
+    if (!mode || !oobCode) {
+      msg.textContent = "Invalid link. Please request a new email and try again.";
+      throw new Error("Missing mode or oobCode");
+    }
+
+    // Keep original query string for downstream pages
+    const qs = window.location.search;
+
+    // Route by Firebase action mode
+    if (mode === "resetPassword") {
+      window.location.replace("/reset-password" + qs);
+    } else if (mode === "verifyEmail") {
+      window.location.replace("/verify-email" + qs);
+    } else {
+      // fallback for other Firebase email actions you may later enable
+      msg.textContent = "Unsupported action. Please contact support.";
+    }
+  </script>
+</body>
+</html>

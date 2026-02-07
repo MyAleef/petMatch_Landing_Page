@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Email verified • MyAleef</title>
+  <style>
+    :root{--green:#71BE1E;--purple:#6A4C93;--bg:#F6F7FB;--text:#111827;--muted:#6B7280;--card:#fff;--border:#E5E7EB;--danger:#E53E3E;}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+    .card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.06);padding:22px;text-align:center}
+    .logo{height:36px;width:auto;display:block;margin:0 auto 12px}
+    h1{font-size:22px;margin:10px 0 8px}
+    p{margin:0 0 14px;font-size:14px;color:var(--muted);line-height:1.5}
+    .msg{margin-top:10px;font-size:14px}
+    .ok{color:var(--green)} .error{color:var(--danger)}
+    .btn{display:inline-block;margin-top:10px;background:var(--green);color:white;padding:12px 18px;border-radius:12px;font-weight:600;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="Logos/Option 12_thin transparent.png" alt="MyAleef logo" class="logo" />
+    <h1 id="title">Verifying…</h1>
+    <p id="desc">Please wait while we confirm your email.</p>
+    <div id="msg" class="msg"></div>
+    <a href="https://myaleef.com" class="btn" style="display:none" id="cta">Back to MyAleef</a>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { getAuth, applyActionCode } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCE_UzkTgmF2DaiS6pb1sxcRSL7UczBYX8",
+      authDomain: "myaleef-de90b.firebaseapp.com",
+      projectId: "myaleef-de90b",
+      appId: "1:524873445605:web:abe21b5dc691ebd780e40c"
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get("mode");
+    const oobCode = params.get("oobCode");
+
+    const title = document.getElementById("title");
+    const desc = document.getElementById("desc");
+    const msg = document.getElementById("msg");
+    const cta = document.getElementById("cta");
+
+    function setState(ok, message){
+      title.textContent = ok ? "Email verified" : "Verification failed";
+      desc.textContent = ok ? "Your email has been successfully verified." : "This link is invalid or expired. Please request a new verification email.";
+      msg.textContent = message || "";
+      msg.className = "msg " + (ok ? "ok" : "error");
+      cta.style.display = "inline-block";
+    }
+
+    if (mode !== "verifyEmail" || !oobCode) {
+      setState(false, "");
+    } else {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+
+      try {
+        await applyActionCode(auth, oobCode);
+        setState(true, "");
+      } catch (e) {
+        setState(false, "");
+      }
+    }
+  </script>
+</body>
+</html>

@@ -27,7 +27,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-    import { getAuth, applyActionCode } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import { getAuth, applyActionCode, checkActionCode } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCE_UzkTgmF2DaiS6pb1sxcRSL7UczBYX8",
@@ -35,6 +35,8 @@
       projectId: "myaleef-de90b",
       appId: "1:524873445605:web:abe21b5dc691ebd780e40c"
     };
+
+    const CONFIRM_URL = "https://us-central1-myaleef-de90b.cloudfunctions.net/confirmEmailVerified";
 
     const params = new URLSearchParams(window.location.search);
     const mode = params.get("mode");
@@ -46,8 +48,8 @@
     const cta = document.getElementById("cta");
 
     function setState(ok, message){
-      title.textContent = ok ? "Email verified" : "Verification failed";
-      desc.textContent = ok ? "Your email has been successfully verified." : "This link is invalid or expired. Please request a new verification email.";
+      title.textContent = ok ? "Email verified ✓" : "Verification failed";
+      desc.textContent = ok ? "Your email has been successfully verified. You can return to the app." : "This link is invalid or expired. Please request a new verification email.";
       msg.textContent = message || "";
       msg.className = "msg " + (ok ? "ok" : "error");
       cta.style.display = "inline-block";
@@ -60,9 +62,30 @@
       const auth = getAuth(app);
 
       try {
+        // Step 1: Read the email from the action code BEFORE consuming it
+        const actionInfo = await checkActionCode(auth, oobCode);
+        const email = actionInfo?.data?.email;
+
+        // Step 2: Apply the verification (marks emailVerified=true in Firebase Auth)
         await applyActionCode(auth, oobCode);
+
+        // Step 3: Notify the backend to update Firestore so the app detects it instantly
+        if (email) {
+          try {
+            await fetch(CONFIRM_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email })
+            });
+          } catch (syncErr) {
+            // Non-critical: the app's "Check Status" button is a fallback
+            console.warn("Firestore sync failed (non-critical):", syncErr);
+          }
+        }
+
         setState(true, "");
       } catch (e) {
+        console.error("Verification error:", e);
         setState(false, "");
       }
     }

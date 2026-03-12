@@ -27,18 +27,34 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-    import { getAuth, applyActionCode, checkActionCode } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import { getAuth, applyActionCode, checkActionCode, signInWithEmailLink } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-functions.js";
+    import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app-check.js";
 
-    const firebaseConfig = {
+    // Config by environment: use ?env=dev in action URL for dev project (e.g. https://myaleef.com/verify-email?env=dev&mode=...&oobCode=...)
+    const firebaseConfigProd = {
       apiKey: "AIzaSyB_pJ4DTNI228JbCCx9c1i2st0FiNL4OEY",
       authDomain: "myaleef-de90b.firebaseapp.com",
       projectId: "myaleef-de90b",
       appId: "1:524873445605:web:abe21b5dc691ebd780e40c"
     };
+    const firebaseConfigDev = {
+      apiKey: "AIzaSyA8gKas7AYbo_vH4eoLC4EeQhqD-HpKj58",
+      authDomain: "myaleef-development.firebaseapp.com",
+      projectId: "myaleef-development",
+      appId: "1:107267997574:web:052d8ae79ac904a658f607"
+    };
 
-    const CONFIRM_URL = "https://us-central1-myaleef-de90b.cloudfunctions.net/confirmEmailVerified";
+    // App Check reCAPTCHA v3 site keys (Firebase Console → App Check per project).
+    const APP_CHECK_SITE_KEY_PROD = "6LeFsXUsAAAAAL1vhNhIUkW8fSHrlZ5CewPlxfhL";
+    const APP_CHECK_SITE_KEY_DEV = "6LeKiXUsAAAAAEwFfgB4j79ysKMm-dwG5CqfhVea";
 
     const params = new URLSearchParams(window.location.search);
+    const env = params.get("env");
+    const isDev = env === "dev";
+    const firebaseConfig = isDev ? firebaseConfigDev : firebaseConfigProd;
+    const appCheckSiteKey = isDev ? APP_CHECK_SITE_KEY_DEV : APP_CHECK_SITE_KEY_PROD;
+
     const mode = params.get("mode");
     const oobCode = params.get("oobCode");
 
@@ -61,6 +77,12 @@
       const app = initializeApp(firebaseConfig);
       const auth = getAuth(app);
 
+      // App Check (required by confirmEmailVerified callable). Must run before calling Functions.
+      initializeAppCheck(app, {
+        provider: new ReCaptchaV3Provider(appCheckSiteKey),
+        isTokenAutoRefreshEnabled: true
+      });
+
       try {
         // Step 1: Read the email from the action code BEFORE consuming it
         const actionInfo = await checkActionCode(auth, oobCode);
@@ -69,18 +91,18 @@
         // Step 2: Apply the verification (marks emailVerified=true in Firebase Auth)
         await applyActionCode(auth, oobCode);
 
-        // Step 3: Notify the backend to update Firestore so the app detects it instantly
+        // Step 3: Sign in with the email link so the callable has context.auth (no email sent to backend)
         if (email) {
-          try {
-            await fetch(CONFIRM_URL, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ email })
-            });
-          } catch (syncErr) {
-            // Non-critical: the app's "Check Status" button is a fallback
-            console.warn("Firestore sync failed (non-critical):", syncErr);
-          }
+          await signInWithEmailLink(auth, email, window.location.href);
+        }
+
+        // Step 4: Call the callable to sync Firestore (uses context.auth.uid; no email = no enumeration)
+        try {
+          const functions = getFunctions(app, "us-central1");
+          const confirmEmailVerified = httpsCallable(functions, "confirmEmailVerified");
+          await confirmEmailVerified();
+        } catch (syncErr) {
+          console.warn("Firestore sync failed (non-critical):", syncErr);
         }
 
         setState(true, "");

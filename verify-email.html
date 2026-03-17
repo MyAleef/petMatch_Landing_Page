@@ -27,7 +27,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-    import { getAuth, applyActionCode, checkActionCode, signInWithEmailLink } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import { getAuth, applyActionCode, checkActionCode } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
     import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-functions.js";
     import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app-check.js";
 
@@ -45,7 +45,7 @@
       appId: "1:107267997574:web:052d8ae79ac904a658f607"
     };
 
-    // App Check reCAPTCHA v3 site keys (Firebase Console → App Check per project).
+    // App Check reCAPTCHA v3 site keys (Firebase Console -> App Check per project).
     const APP_CHECK_SITE_KEY_PROD = "6LeFsXUsAAAAAL1vhNhIUkW8fSHrlZ5CewPlxfhL";
     const APP_CHECK_SITE_KEY_DEV = "6LeKiXUsAAAAAEwFfgB4j79ysKMm-dwG5CqfhVea";
 
@@ -65,7 +65,9 @@
 
     function setState(ok, message){
       title.textContent = ok ? "Email verified ✓" : "Verification failed";
-      desc.textContent = ok ? "Your email has been successfully verified. You can return to the app." : "This link is invalid or expired. Please request a new verification email.";
+      desc.textContent = ok
+        ? "Your email has been successfully verified. You can return to the app."
+        : "This link is invalid or expired. Please request a new verification email.";
       msg.textContent = message || "";
       msg.className = "msg " + (ok ? "ok" : "error");
       cta.style.display = "inline-block";
@@ -84,28 +86,27 @@
       });
 
       try {
-        // Step 1: Read the email from the action code BEFORE consuming it
-        const actionInfo = await checkActionCode(auth, oobCode);
-        const email = actionInfo?.data?.email;
-
-        // Step 2: Apply the verification (marks emailVerified=true in Firebase Auth)
+        // Step 1: Validate and apply code (marks emailVerified=true in Firebase Auth)
+        await checkActionCode(auth, oobCode);
         await applyActionCode(auth, oobCode);
 
-        // Step 3: Sign in with the email link so the callable has context.auth (no email sent to backend)
-        if (email) {
-          await signInWithEmailLink(auth, email, window.location.href);
-        }
-
-        // Step 4: Call the callable to sync Firestore (uses context.auth.uid; no email = no enumeration)
-        try {
-          const functions = getFunctions(app, "us-central1");
-          const confirmEmailVerified = httpsCallable(functions, "confirmEmailVerified");
-          await confirmEmailVerified();
-        } catch (syncErr) {
-          console.warn("Firestore sync failed (non-critical):", syncErr);
-        }
-
+        // Verification succeeded. Show success immediately.
         setState(true, "");
+
+        // Step 2 (optional): best-effort Firestore sync.
+        // This callable requires context.auth; if user is not signed in on this page,
+        // skip sync and let the app sync status on next open/check.
+        if (auth.currentUser) {
+          try {
+            const functions = getFunctions(app, "us-central1");
+            const confirmEmailVerified = httpsCallable(functions, "confirmEmailVerified");
+            await confirmEmailVerified();
+          } catch (syncErr) {
+            console.warn("Firestore sync failed (non-critical):", syncErr);
+          }
+        } else {
+          console.info("No authenticated session on verify page; Firestore sync deferred to app.");
+        }
       } catch (e) {
         console.error("Verification error:", e);
         setState(false, "");

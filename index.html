@@ -3,94 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>MyAleef — Trusted pet community app</title>
-  <meta name="description" content="We connect pet owners and caregivers in an AI-driven, pet-first space">
-  <link rel="canonical" href="https://myaleef.com/">
-
+  <title>MyAleef</title>
+  
   <!-- Favicons -->
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" href="/favicon-48.png" sizes="48x48">
-  <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="Logos/Option 12.png" />
 
   <!-- Open Graph / link preview -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="MyAleef">
   <meta property="og:url" content="https://myaleef.com/">
-  <meta property="og:title" content="MyAleef — Trusted pet community app">
-  <meta property="og:description" content="We connect pet owners and caregivers in an AI-driven, pet-first space">
-  <meta property="og:image" content="https://myaleef.com/Images/og-share.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="MyAleef — Trusted pet community app">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MyAleef — Trusted pet community app">
-  <meta name="twitter:description" content="We connect pet owners and caregivers in an AI-driven, pet-first space">
-  <meta name="twitter:image" content="https://myaleef.com/Images/og-share.jpg">
-  <meta name="twitter:image:alt" content="MyAleef — Trusted pet community app">
+  <meta property="og:title" content="Connecting Hearts for the Love of Pets">
+  <meta property="og:image" content="https://myaleef.com/Logos/Option%2012.png">
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://myaleef.com/#organization",
-        "name": "MyAleef",
-        "url": "https://myaleef.com/",
-        "logo": "https://myaleef.com/Logos/Option-12-320.png",
-        "email": "contact@myaleef.com",
-        "description": "We connect pet owners and caregivers in an AI-driven, pet-first space",
-        "sameAs": [
-          "https://www.facebook.com/myaleefapp",
-          "https://www.instagram.com/my.aleef",
-          "https://www.tiktok.com/@myaleef",
-          "https://www.linkedin.com/company/myaleef"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://myaleef.com/#website",
-        "name": "MyAleef",
-        "url": "https://myaleef.com/",
-        "publisher": { "@id": "https://myaleef.com/#organization" }
-      },
-      {
-        "@type": "MobileApplication",
-        "@id": "https://myaleef.com/#ios-app",
-        "name": "MyAleef",
-        "operatingSystem": "iOS",
-        "applicationCategory": "SocialNetworkingApplication",
-        "installUrl": "https://apps.apple.com/us/app/myaleef/id6760239045",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "publisher": { "@id": "https://myaleef.com/#organization" }
-      },
-      {
-        "@type": "MobileApplication",
-        "@id": "https://myaleef.com/#android-app",
-        "name": "MyAleef",
-        "operatingSystem": "Android",
-        "applicationCategory": "SocialNetworkingApplication",
-        "installUrl": "https://play.google.com/store/apps/details?id=com.myaleef.app",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "publisher": { "@id": "https://myaleef.com/#organization" }
+  <!-- Tailwind CDN + custom green -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { pawgreen: '#7ed321' }
+        }
       }
-    ]
-  }
+    }
   </script>
 
-  <link rel="stylesheet" href="/css/tailwind.css">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', sans-serif; }
@@ -103,7 +38,7 @@
     <div class="container mx-auto px-4 h-14 flex items-center justify-between gap-3">
       <!-- Logo -->
       <a href="#home" class="flex items-center shrink-0 h-full">
-        <img src="Logos/Option-12-320.png" alt="MyAleef Logo" width="320" height="320" class="h-10 w-auto transform scale-150 origin-left">
+        <img src="Logos/Option 12.png" alt="MyAleef Logo" class="h-10 w-auto transform scale-150 origin-left">
       </a>
 
       <!-- Desktop nav -->
@@ -173,8 +108,6 @@
               <img
                 src="Stores Badges/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
                 alt="Download on the App Store"
-                width="120"
-                height="40"
                 class="h-12 w-auto"
               >
             </a>
@@ -187,8 +120,6 @@
               <img
                 src="Stores Badges/GetItOnGooglePlay_Badge_Web_color_English.svg"
                 alt="Get it on Google Play"
-                width="239"
-                height="71"
                 class="h-12 w-auto"
               >
             </a>
@@ -197,8 +128,8 @@
         <!-- Video -->
         <div class="md:w-1/2">
           <div class="aspect-video rounded-lg overflow-hidden">
-            <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="Videos/HomeSection-poster.jpg" width="960" height="720" class="w-full h-full object-cover">
-              <source src="Videos/HomeSection.mp4#t=1.5" type="video/mp4">
+            <video autoplay muted loop playsinline class="w-full h-full object-cover">
+              <source src="Videos/HomeSection.mp4" type="video/mp4">
             </video>
           </div>
         </div>
@@ -213,8 +144,8 @@
         <!-- Video -->
         <div class="md:w-1/2">
           <div class="aspect-video rounded-lg overflow-hidden">
-            <video id="about-video" muted loop playsinline preload="none" poster="Videos/AboutSection-poster.jpg" width="720" height="1280" class="w-full h-full object-cover">
-              <source data-src="Videos/AboutSection.mp4" type="video/mp4">
+            <video autoplay muted loop playsinline class="w-full h-full object-cover">
+              <source src="Videos/AboutSection.mp4" type="video/mp4">
             </video>
           </div>
         </div>
@@ -234,7 +165,7 @@
     <!-- Features Overview Section -->
     <section id="features-overview" class="container mx-auto px-4 py-12 md:py-16">
       <div class="text-center mb-12">
-        <p class="uppercase text-sm text-gray-500 tracking-wider mb-2">Benefits</p>
+        <h4 class="uppercase text-sm text-gray-500 tracking-wider mb-2">Benefits</h4>
         <h2 class="text-2xl md:text-4xl font-bold text-gray-900">
           Built for Pet People —<br class="hidden md:inline"> With Purpose
         </h2>
@@ -247,12 +178,12 @@
         <!-- Left Column -->
         <div class="space-y-8">
           <div class="flex flex-col items-center text-center space-y-2">
-            <img src="Images/optimized/SmartPetMatching.gif" width="64" height="64" loading="lazy" class="w-8 h-8" alt="">
+            <img src="Images/SmartPetMatching.gif" class="w-8 h-8" alt="">
             <h3 class="font-semibold text-lg">Smart Pet Matching</h3>
             <p class="text-gray-600 text-sm max-w-xs">Find the ideal companion or next connection using health, compatibility, and preference filters.</p>
           </div>
           <div class="flex flex-col items-center text-center space-y-2">
-            <img src="Images/optimized/VerifiedProfiles.gif" width="64" height="64" loading="lazy" class="w-8 h-8" alt="">
+            <img src="Images/VerifiedProfiles.gif" class="w-8 h-8" alt="">
             <h3 class="font-semibold text-lg">Verified Pet & Owner Profiles</h3>
             <p class="text-gray-600 text-sm max-w-xs">Every profile is reviewed and verified for a safer, more transparent experience.</p>
           </div>
@@ -261,7 +192,7 @@
         <!-- Center Column (Image + CTA) -->
         <div class="flex flex-col items-center">
           <div class="w-52 rounded-xl overflow-hidden shadow-lg">
-            <img src="Images/CenterBenefits.jpg" alt="App Screenshots" width="418" height="422" loading="lazy" class="w-full">
+            <img src="Images/CenterBenefits.jpg" alt="App Screenshots" class="w-full">
           </div>
 			<button
 			  type="button"
@@ -275,12 +206,12 @@
         <!-- Right Column -->
         <div class="space-y-8">
           <div class="flex flex-col items-center text-center space-y-2">
-            <img src="Images/optimized/CommunityKnowledgeSharing.gif" width="64" height="64" loading="lazy" class="w-8 h-8" alt="">
+            <img src="Images/CommunityKnowledgeSharing.gif" class="w-8 h-8" alt="">
             <h3 class="font-semibold text-lg">Community Knowledge Sharing</h3>
             <p class="text-gray-600 text-sm max-w-xs">Learn from vets, pet enthusiasts, and passionate owners — together we raise the bar for animal care.</p>
           </div>
           <div class="flex flex-col items-center text-center space-y-2">
-            <img src="Images/optimized/IntegratedPetServices.gif" width="64" height="64" loading="lazy" class="w-8 h-8" alt="">
+            <img src="Images/IntegratedPetServices.gif" class="w-8 h-8" alt="">
             <h3 class="font-semibold text-lg">Integrated Pet Services</h3>
             <p class="text-gray-600 text-sm max-w-xs">Access a network of vets, shelters, trainers, and product partners all in one place.</p>
           </div>
@@ -295,21 +226,21 @@
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
         <div class="flex items-start space-x-4">
-          <img src="Images/optimized/livres.gif" width="64" height="64" loading="lazy" class="w-8 h-8 mt-1" alt="">
+          <img src="Images/livres.gif" class="w-8 h-8 mt-1" alt="">
           <div>
             <h3 class="font-semibold text-gray-900 mb-1">Learn & Grow with a Knowledge-Driven Community</h3>
             <p class="text-gray-600 text-sm">Connect with fellow pet lovers and share valuable insights to ensure your pet’s welfare — together.</p>
           </div>
         </div>
         <div class="flex items-start space-x-4">
-          <img src="Images/optimized/utilisateurs.gif" width="64" height="64" loading="lazy" class="w-8 h-8 mt-1" alt="">
+          <img src="Images/utilisateurs.gif" class="w-8 h-8 mt-1" alt="">
           <div>
             <h3 class="font-semibold text-gray-900 mb-1">Access Trusted Pet Services with Confidence</h3>
             <p class="text-gray-600 text-sm">Find reliable veterinarians, trainers, and providers — all reviewed and recommended by the community.</p>
           </div>
         </div>
         <div class="flex items-start space-x-4">
-          <img src="Images/optimized/social-media.gif" width="64" height="64" loading="lazy" class="w-8 h-8 mt-1" alt="">
+          <img src="Images/social media.gif" class="w-8 h-8 mt-1" alt="">
           <div>
             <h3 class="font-semibold text-gray-900 mb-1">Make Safe, Meaningful Connections</h3>
             <p class="text-gray-600 text-sm">Build trusted relationships through verified profiles and a community designed with animal welfare in mind.</p>
@@ -330,7 +261,7 @@
           <div class="text-sm mb-4">★★★★★</div>
           <p class="text-gray-800 text-sm mb-6 flex-1">"It's a great app with a practical concept and fun functionalities.  It's an easy way to fit in a community with the same interests and allows you to find the standards you're looking for in your pet's friends."</p>
           <div class="flex items-center space-x-3 mt-auto">
-            <img src="Images/optimized/Salma.png" width="120" height="120" loading="lazy" class="w-10 h-10 rounded-full object-cover" alt="S. B.">
+            <img src="Images/Salma.png" class="w-10 h-10 rounded-full object-cover" alt="">
             <div>
               <p class="font-semibold text-sm">S. B.</p>
               <p class="text-gray-600 text-xs">Companion Animal Advocate</p>
@@ -342,7 +273,7 @@
           <div class="text-sm mb-4">★★★★★</div>
           <p class="text-gray-800 text-sm mb-6 flex-1">"I see a lot of potential in MyAleef. I would certainly use it for playdates and for advice from pet care professional."</p>
           <div class="flex items-center space-x-3 mt-auto">
-            <img src="Images/optimized/Abdou.png" width="120" height="120" loading="lazy" class="w-10 h-10 rounded-full object-cover" alt="A. B.">
+            <img src="Images/Abdou.png" class="w-10 h-10 rounded-full object-cover" alt="">
             <div>
               <p class="font-semibold text-sm">A. B.</p>
               <p class="text-gray-600 text-xs">Pet Owner</p>
@@ -354,7 +285,7 @@
           <div class="text-sm mb-4">★★★★★</div>
           <p class="text-gray-800 text-sm mb-6 flex-1">"A very useful app with a great concept. It is enjoyable to use, offers a variety of pet and owner profiles, and gives clear insight into each pet’s personality. The Pet Talk feature is especially helpful for connecting and organizing meetups."</p>
           <div class="flex items-center space-x-3 mt-auto">
-            <img src="Images/optimized/Jannet.png" width="120" height="120" loading="lazy" class="w-10 h-10 rounded-full object-cover" alt="J. S.">
+            <img src="Images/Jannet.png" class="w-10 h-10 rounded-full object-cover" alt="">
             <div>
               <p class="font-semibold text-sm">J. S.</p>
               <p class="text-gray-600 text-xs">Certified Pet Trainer</p>
@@ -380,7 +311,7 @@
 			onclick="openModal('modal-waiting')"
 			class="w-fit bg-pawgreen text-white px-5 py-2 rounded-md text-sm font-semibold hover:bg-green-500 transition"
 		  >
-			Join the Community
+			Join the Waiting List
 		  </button>
         </div>
         <!-- Partner -->
@@ -405,37 +336,33 @@
     <!-- Footer / Contact -->
     <footer id="contact" class="bg-white border-t border-gray-200 pt-12">
       <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
-        <img src="Logos/Option-12-320.png" alt="MyAleef Logo" width="320" height="320" loading="lazy" class="h-40 w-auto drop-shadow-xl rounded-xl">
+        <img src="Logos/Option 12.png" alt="MyAleef Logo" class="h-40 w-auto drop-shadow-xl rounded-xl">
         <!-- <div class="flex flex-wrap justify-center gap-6 text-sm font-semibold text-gray-800">
           <a href="#">Link One</a><a href="#">Link Two</a><a href="#">Link Three</a>
           <a href="#">Link Four</a><a href="#">Link Five</a>
         </div> -->
         <div class="flex space-x-4">
-		  <a href="https://www.facebook.com/myaleefapp" target="_blank" rel="noopener noreferrer" aria-label="MyAleef on Facebook">
-			<img src="Images/Facebook.png" alt="Facebook" width="24" height="25" loading="lazy" class="w-6 h-6">
+		  <a href="https://www.facebook.com/myaleefapp" target="_blank" rel="noopener noreferrer">
+			<img src="Images/Facebook.png" alt="Facebook" class="w-6 h-6">
 		  </a>
-		  <a href="https://www.instagram.com/my.aleef" target="_blank" rel="noopener noreferrer" aria-label="MyAleef on Instagram">
-			<img src="Images/Instagram.png" alt="Instagram" width="24" height="25" loading="lazy" class="w-6 h-6">
+		  <a href="https://www.instagram.com/my.aleef" target="_blank" rel="noopener noreferrer">
+			<img src="Images/Instagram.png" alt="Instagram" class="w-6 h-6">
 		  </a>
-		  <a href="https://www.tiktok.com/@myaleef" target="_blank" rel="noopener noreferrer" aria-label="MyAleef on TikTok">
-			<img src="Images/tiktok.png" alt="TikTok" width="24" height="25" loading="lazy" class="w-6 h-6">
+		  <a href="https://www.tiktok.com/@myaleef" target="_blank" rel="noopener noreferrer">
+			<img src="Images/tiktok.png" alt="" class="w-6 h-6">
 		  </a>
           <a href="https://www.linkedin.com/company/myaleef" target="_blank" rel="noopener noreferrer" class="hidden">
-			<img src="Images/LinkedIn.png" alt="LinkedIn" width="24" height="25" loading="lazy" class="w-6 h-6">
+			<img src="Images/LinkedIn.png" alt="LinkedIn" class="w-6 h-6">
 		  </a>
         </div>
       </div>
       <hr class="my-6 border-gray-300">
       <div class="container mx-auto px-4 text-center text-xs text-gray-600 pb-6">
         &copy; 2026 MyAleef. All rights reserved. 
-        <div class="mt-2">
-          <a href="mailto:contact@myaleef.com" class="hover:underline">contact@myaleef.com</a>
-        </div>
         <div class="mt-2 space-x-4">
           <a href="help/privacy.html" class="hover:underline">Privacy Policy</a>
           <a href="help/terms.html" class="hover:underline">Terms of Service</a>
-          <a href="help/cookies.html" class="hover:underline">Cookies Settings</a>
-          <a href="help/child-safety.html" class="hover:underline">Child Safety</a>
+          <a href="help/cookies.html" class="hover:underline">Cookies Settings</a>		  
         </div>
       </div>
     </footer>
@@ -557,53 +484,6 @@
 		  });
 		}
 	  });
-
-	  const heroVideo = document.getElementById('hero-video');
-	  if (heroVideo) {
-		const HERO_POSTER_TIME = 1.5;
-		let heroStarted = false;
-		const playHero = () => {
-		  const playPromise = heroVideo.play();
-		  if (playPromise) playPromise.catch(() => {});
-		};
-		const startHeroFromPoster = () => {
-		  if (heroStarted) return;
-		  heroStarted = true;
-		  heroVideo.pause();
-		  if (Math.abs(heroVideo.currentTime - HERO_POSTER_TIME) < 0.08) {
-			playHero();
-			return;
-		  }
-		  heroVideo.addEventListener('seeked', playHero, { once: true });
-		  heroVideo.currentTime = HERO_POSTER_TIME;
-		};
-		if (heroVideo.readyState >= 1) startHeroFromPoster();
-		else heroVideo.addEventListener('loadedmetadata', startHeroFromPoster, { once: true });
-	  }
-
-	  const aboutVideo = document.getElementById('about-video');
-	  if (aboutVideo) {
-		const startAboutVideo = () => {
-		  const source = aboutVideo.querySelector('source');
-		  if (source && source.dataset.src && !source.getAttribute('src')) {
-			source.setAttribute('src', source.dataset.src);
-			aboutVideo.load();
-		  }
-		  const playPromise = aboutVideo.play();
-		  if (playPromise) playPromise.catch(() => {});
-		};
-		if ('IntersectionObserver' in window) {
-		  const observer = new IntersectionObserver((entries) => {
-			if (entries.some(entry => entry.isIntersecting)) {
-			  startAboutVideo();
-			  observer.disconnect();
-			}
-		  }, { rootMargin: '200px 0px' });
-		  observer.observe(aboutVideo);
-		} else {
-		  startAboutVideo();
-		}
-	  }
 	</script>
 	
 </body>
